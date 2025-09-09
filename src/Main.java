@@ -12,27 +12,29 @@ public class Main {
         System.out.println("Task 2");
         short clientDeviceYear = 2013;
 
-        if (clientOS == 0) {
-            if (clientDeviceYear < 2015) {
-                System.out.println("Установите облегченную версию приложения для iOS по ссылке.");
-            } else
-                System.out.println("Установите версию приложения для iOS по ссылке.");
+        if (clientOS == 0 && clientDeviceYear < 2015) {
+            System.out.println("Установите облегченную версию приложения для iOS по ссылке.");
+        } else if (clientOS == 0 && clientDeviceYear >= 2015) {
+            System.out.println("Установите версию приложения для iOS по ссылке.");
         }
-        if (clientOS == 1) {
-            if (clientDeviceYear < 2015) {
-                System.out.println("Установите облегченную версию приложения для Android по ссылке.");
-            } else
-                System.out.println("Установите версию приложения для Android по ссылке.");
+        if (clientOS == 1 && clientDeviceYear < 2015) {
+            System.out.println("Установите облегченную версию приложения для Android по ссылке.");
+        } else if (clientOS == 1 && clientDeviceYear >= 2015) {
+            System.out.println("Установите версию приложения для Android по ссылке.");
         }
 
         System.out.println("Task 3");
-        int year = 2225;
+        int year = 1900;
         boolean isDiv = (year % 4) <= 0;
 
-        if ((year > 1584) && isDiv) {
-            System.out.println(year + " год является високосным.");
-        } else
-            System.out.println(year + " год не является високосным");
+        if (year > 1584) {
+            if (isDiv && ((year % 100) > 0)) {
+                System.out.println(year + " год является високосным.");
+            } else if ((year % 400) <= 0) {
+                System.out.println(year + " год является високосным.");
+            } else
+                System.out.println(year + " год не является високосным");
+        }
 
         System.out.println("Task 4");
         int deliveryDistance = 95;
@@ -70,7 +72,7 @@ public class Main {
             case 11:
                 System.out.println("Осень");
                 break;
-                       default:
+            default:
                 System.out.println("Месяца больше 12 не существует.");
         }
     }
