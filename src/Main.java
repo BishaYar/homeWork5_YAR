@@ -11,30 +11,29 @@ public class Main {
 
         System.out.println("Task 2");
         short clientDeviceYear = 2013;
+        String operationSystem;
+        clientOS = 0;
 
-        if (clientOS == 0 && clientDeviceYear < 2015) {
-            System.out.println("Установите облегченную версию приложения для iOS по ссылке.");
-        } else if (clientOS == 0 && clientDeviceYear >= 2015) {
-            System.out.println("Установите версию приложения для iOS по ссылке.");
+        if (clientOS == 0) {
+            operationSystem = "iOS";
+        } else {
+            operationSystem = "Android";
         }
-        if (clientOS == 1 && clientDeviceYear < 2015) {
-            System.out.println("Установите облегченную версию приложения для Android по ссылке.");
-        } else if (clientOS == 1 && clientDeviceYear >= 2015) {
-            System.out.println("Установите версию приложения для Android по ссылке.");
+
+        if (clientDeviceYear < 2015) {
+            System.out.println("Установите облегченную версию приложения для " + operationSystem + " по ссылке.");
+        } else {
+            System.out.println("Установите версию приложения для " + operationSystem + " по ссылке.");
         }
 
         System.out.println("Task 3");
-        int year = 1900;
-        boolean isDiv = (year % 4) <= 0;
+        int year = 1996;
 
-        if (year > 1584) {
-            if (isDiv && ((year % 100) > 0)) {
-                System.out.println(year + " год является високосным.");
-            } else if ((year % 400) <= 0) {
-                System.out.println(year + " год является високосным.");
-            } else
-                System.out.println(year + " год не является високосным");
-        }
+        if ((year > 1584) && ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))) {
+            System.out.println(year + " год является високосным.");
+        } else
+            System.out.println(year + " год не является високосным");
+
 
         System.out.println("Task 4");
         int deliveryDistance = 95;
